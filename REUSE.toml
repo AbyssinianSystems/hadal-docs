@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Abyssinian Systems
+# SPDX-License-Identifier: GPL-3.0-or-later
+version = 1
+
+# Generated, so no file has a header. The parts from mdBook keep their own licences (README.md).
+[[annotations]]
+path = ["site/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Abyssinian Systems"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
