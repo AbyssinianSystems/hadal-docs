@@ -1,0 +1,49 @@
+html:root {
+  --bg: #121316;
+  --fg: #E8EAED;
+  --sidebar-bg: #1A1C20;
+  --sidebar-fg: #A4A9B0;
+  --sidebar-non-existant: #868C94;
+  --sidebar-active: #5B9BFF;
+  --sidebar-spacer: #2E3238;
+  --sidebar-header-border-color: #5B9BFF;
+  --scrollbar: #40454D;
+  --icons: #868C94;
+  --icons-hover: #E8EAED;
+  --links: #5B9BFF;
+  --inline-code-color: #E8EAED;
+  --theme-popup-bg: #22252A;
+  --theme-popup-border: #40454D;
+  --theme-hover: #343941;
+  --quote-bg: #1A1C20;
+  --quote-border: #2E3238;
+  --warning-border: #F2B84B;
+  --table-border-color: #2E3238;
+  --table-header-bg: #2B2F35;
+  --table-alternate-bg: #1A1C20;
+  --searchbar-border-color: #40454D;
+  --searchbar-bg: #22252A;
+  --searchbar-fg: #E8EAED;
+  --searchbar-shadow-color: #5B9BFF59;
+  --searchresults-header-fg: #A4A9B0;
+  --searchresults-border-color: #2E3238;
+  --searchresults-li-bg: #22252A;
+  --search-mark-bg: #5B9BFF;
+  --footnote-highlight: #1E3A66;
+  --overlay-bg: #000000A6;
+  --blockquote-note-color: #5B9BFF;
+  --blockquote-tip-color: #4CC38A;
+  --blockquote-important-color: #9A8CFF;
+  --blockquote-warning-color: #F2B84B;
+  --blockquote-caution-color: #F27272;
+}
+
+/* One theme, so nothing to pick. */
+#mdbook-theme-toggle { display: none; }
+
+.hljs { background: #1A1C20; }
+.content img { border: 1px solid #2E3238; }
+.content details { margin-block: 16px; }
+.content summary { cursor: pointer; color: #A4A9B0; }
+.content .notice { border-inline-start: 3px solid #F2B84B; padding-inline-start: 16px; color: #A4A9B0; }
+.content footer { margin-block-start: 16px; border-block-start: 1px solid #2E3238; color: #A4A9B0; }
