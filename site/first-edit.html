@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b82d4036.js";
+            window.path_to_searchindex_js = "searchindex-b19da6f1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-8f24ab5f.js"></script>
@@ -181,7 +181,7 @@
                         <p class="notice">Hadal is pre-alpha. Nothing here is ready for real work, and anything can change.</p>
 
 <h1 id="open-edit-undo-export"><a class="header" href="#open-edit-undo-export">Open, edit, undo, export</a></h1>
-<p>This guide takes one image from file to file: open it, make two edits, take one back, and export the result.</p>
+<p>This guide takes one image from file to file: open it, make two edits, take one back, save your work, and export the result.</p>
 <h2 id="open-a-file"><a class="header" href="#open-a-file">Open a file</a></h2>
 <p>Choose <strong>File &gt; Open file</strong> or press <kbd>Ctrl+O</kbd> (<kbd>Cmd+O</kbd> on macOS), and pick <code>photo.hstb</code>. The image opens in a tab, scaled to fit the canvas.</p>
 <p><a href="images/first-edit/open.png"><img src="images/first-edit/open.png" srcset="images/first-edit/open.png 2x" alt="Open a file"></a></p>
@@ -189,7 +189,7 @@
 <summary>This step as a command file</summary>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -206,7 +206,7 @@ command "file.open" {
 <summary>This step as a command file</summary>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -221,7 +221,7 @@ command "stub.invert" {}
 <summary>This step as a command file</summary>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -238,7 +238,7 @@ command "stub.set_tint" {
 <summary>This step as a command file</summary>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -252,7 +252,7 @@ command "history.undo" {}
 <summary>This step as a command file</summary>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -260,6 +260,24 @@ command "history.undo" {}
 command "history.redo" {}
 </code></pre>
 </details>
+<h2 id="save-your-work"><a class="header" href="#save-your-work">Save your work</a></h2>
+<p>Choose <strong>File &gt; Save as</strong> or press <kbd>Ctrl+Shift+S</kbd> (<kbd>Cmd+Shift+S</kbd> on macOS). This writes a Hadal document, which holds the image, your edits and their undo history. Open it later and you can still undo. <code>photo.hstb</code> does not change, and the tab goes on as the new document.</p>
+<p><a href="images/first-edit/save.png"><img src="images/first-edit/save.png" srcset="images/first-edit/save.png 2x" alt="Save your work"></a></p>
+<details>
+<summary>This step as a command file</summary>
+<pre><code class="language-hcl">hadal {
+  required_commands {
+    hadal = 4
+    stub = 1
+  }
+}
+
+command "file.save_as" {
+  path = "photo.hstubdoc"
+}
+</code></pre>
+</details>
+<p>From here <strong>File &gt; Save</strong>, or <kbd>Ctrl+S</kbd> (<kbd>Cmd+S</kbd> on macOS), saves to the same document. A dot after the name in the tab marks edits that are not saved, and Hadal asks before it closes a document that has any. If Hadal crashes, the next start offers them back.</p>
 <h2 id="export-the-result"><a class="header" href="#export-the-result">Export the result</a></h2>
 <p>Choose <strong>File &gt; Export</strong> or press <kbd>Ctrl+E</kbd> (<kbd>Cmd+E</kbd> on macOS), and name the new file. The export has your edits applied; <code>photo.hstb</code> does not change.</p>
 <p><a href="images/first-edit/export.png"><img src="images/first-edit/export.png" srcset="images/first-edit/export.png 2x" alt="Export the result"></a></p>
@@ -267,7 +285,7 @@ command "history.redo" {}
 <summary>This step as a command file</summary>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -283,7 +301,7 @@ command "file.export" {
 <p>Save this as <code>guide.hcl</code> next to <a href="files/first-edit/photo.hstb">photo.hstb</a>, then run <code>hadal run guide.hcl</code>.</p>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -302,12 +320,16 @@ command "history.undo" {}
 
 command "history.redo" {}
 
+command "file.save_as" {
+  path = "photo.hstubdoc"
+}
+
 command "file.export" {
   path = "photo-tinted.hstb"
 }
 </code></pre>
 </details>
-<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/418f5243615edf5562e474bafcbc8cbce97b1f84">418f524</a>.</footer>
+<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/f3d464ac37b0fefeaec08b642712537df55e3128">f3d464a</a>.</footer>
 
                     </main>
 

@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b82d4036.js";
+            window.path_to_searchindex_js = "searchindex-b19da6f1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-8f24ab5f.js"></script>
@@ -190,12 +190,12 @@
 </ul>
 <p>The commands in a guide can also run from a file, with no window. “All of it at once”, at the end of each guide, has the file.</p>
 <p>Hadal itself runs each guide to make its screenshots, so the pictures match the version these pages were built from.</p>
-<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/418f5243615edf5562e474bafcbc8cbce97b1f84">418f524</a>.</footer>
+<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/f3d464ac37b0fefeaec08b642712537df55e3128">f3d464a</a>.</footer>
 <div style="break-before: page; page-break-before: always;"></div>
 <p class="notice">Hadal is pre-alpha. Nothing here is ready for real work, and anything can change.</p>
 
 <h1 id="open-edit-undo-export"><a class="header" href="#open-edit-undo-export">Open, edit, undo, export</a></h1>
-<p>This guide takes one image from file to file: open it, make two edits, take one back, and export the result.</p>
+<p>This guide takes one image from file to file: open it, make two edits, take one back, save your work, and export the result.</p>
 <h2 id="open-a-file"><a class="header" href="#open-a-file">Open a file</a></h2>
 <p>Choose <strong>File &gt; Open file</strong> or press <kbd>Ctrl+O</kbd> (<kbd>Cmd+O</kbd> on macOS), and pick <code>photo.hstb</code>. The image opens in a tab, scaled to fit the canvas.</p>
 <p><a href="images/first-edit/open.png"><img src="images/first-edit/open.png" srcset="images/first-edit/open.png 2x" alt="Open a file"></a></p>
@@ -203,7 +203,7 @@
 <summary>This step as a command file</summary>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -220,7 +220,7 @@ command "file.open" {
 <summary>This step as a command file</summary>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -235,7 +235,7 @@ command "stub.invert" {}
 <summary>This step as a command file</summary>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -252,7 +252,7 @@ command "stub.set_tint" {
 <summary>This step as a command file</summary>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -266,7 +266,7 @@ command "history.undo" {}
 <summary>This step as a command file</summary>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -274,6 +274,24 @@ command "history.undo" {}
 command "history.redo" {}
 </code></pre>
 </details>
+<h2 id="save-your-work"><a class="header" href="#save-your-work">Save your work</a></h2>
+<p>Choose <strong>File &gt; Save as</strong> or press <kbd>Ctrl+Shift+S</kbd> (<kbd>Cmd+Shift+S</kbd> on macOS). This writes a Hadal document, which holds the image, your edits and their undo history. Open it later and you can still undo. <code>photo.hstb</code> does not change, and the tab goes on as the new document.</p>
+<p><a href="images/first-edit/save.png"><img src="images/first-edit/save.png" srcset="images/first-edit/save.png 2x" alt="Save your work"></a></p>
+<details>
+<summary>This step as a command file</summary>
+<pre><code class="language-hcl">hadal {
+  required_commands {
+    hadal = 4
+    stub = 1
+  }
+}
+
+command "file.save_as" {
+  path = "photo.hstubdoc"
+}
+</code></pre>
+</details>
+<p>From here <strong>File &gt; Save</strong>, or <kbd>Ctrl+S</kbd> (<kbd>Cmd+S</kbd> on macOS), saves to the same document. A dot after the name in the tab marks edits that are not saved, and Hadal asks before it closes a document that has any. If Hadal crashes, the next start offers them back.</p>
 <h2 id="export-the-result"><a class="header" href="#export-the-result">Export the result</a></h2>
 <p>Choose <strong>File &gt; Export</strong> or press <kbd>Ctrl+E</kbd> (<kbd>Cmd+E</kbd> on macOS), and name the new file. The export has your edits applied; <code>photo.hstb</code> does not change.</p>
 <p><a href="images/first-edit/export.png"><img src="images/first-edit/export.png" srcset="images/first-edit/export.png 2x" alt="Export the result"></a></p>
@@ -281,7 +299,7 @@ command "history.redo" {}
 <summary>This step as a command file</summary>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -297,7 +315,7 @@ command "file.export" {
 <p>Save this as <code>guide.hcl</code> next to <a href="files/first-edit/photo.hstb">photo.hstb</a>, then run <code>hadal run guide.hcl</code>.</p>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 1
+    hadal = 4
     stub = 1
   }
 }
@@ -316,12 +334,16 @@ command "history.undo" {}
 
 command "history.redo" {}
 
+command "file.save_as" {
+  path = "photo.hstubdoc"
+}
+
 command "file.export" {
   path = "photo-tinted.hstb"
 }
 </code></pre>
 </details>
-<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/418f5243615edf5562e474bafcbc8cbce97b1f84">418f524</a>.</footer>
+<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/f3d464ac37b0fefeaec08b642712537df55e3128">f3d464a</a>.</footer>
 <div style="break-before: page; page-break-before: always;"></div>
 <p class="notice">Hadal is pre-alpha. Nothing here is ready for real work, and anything can change.</p>
 
@@ -402,7 +424,7 @@ command "file.open" {
 command "stub.invert" {}
 </code></pre>
 </details>
-<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/418f5243615edf5562e474bafcbc8cbce97b1f84">418f524</a>.</footer>
+<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/f3d464ac37b0fefeaec08b642712537df55e3128">f3d464a</a>.</footer>
 <div style="break-before: page; page-break-before: always;"></div>
 <p class="notice">Hadal is pre-alpha. Nothing here is ready for real work, and anything can change.</p>
 
@@ -430,15 +452,15 @@ command "stub.invert" {}
 <p><a href="images/gallery/panel.png"><img src="images/gallery/panel.png" srcset="images/gallery/panel.png 2x" alt="Panel"></a></p>
 <h2 id="step"><a class="header" href="#step">Step</a></h2>
 <p><a href="images/gallery/step.png"><img src="images/gallery/step.png" srcset="images/gallery/step.png 2x" alt="Step"></a></p>
-<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/418f5243615edf5562e474bafcbc8cbce97b1f84">418f524</a>.</footer>
+<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/f3d464ac37b0fefeaec08b642712537df55e3128">f3d464a</a>.</footer>
 <div style="break-before: page; page-break-before: always;"></div>
 <p class="notice">Hadal is pre-alpha. Nothing here is ready for real work, and anything can change.</p>
 
 <h1 id="hadal-commands"><a class="header" href="#hadal-commands"><code>hadal</code> commands</a></h1>
-<p>Every command in the <code>hadal</code> command set, version 2. A command file that uses them pins the version:</p>
+<p>Every command in the <code>hadal</code> command set, version 4. A command file that uses them pins the version:</p>
 <pre><code class="language-hcl">hadal {
   required_commands {
-    hadal = 2
+    hadal = 4
   }
 }
 </code></pre>
@@ -797,9 +819,9 @@ command "stub.invert" {}
 </tbody>
 </table>
 </div>
-<h2 id="harbor.browse"><a class="header" href="#harbor.browse">Browse folder</a></h2>
-<p><code>harbor.browse</code></p>
-<p>Shows a folder’s files in the Harbor panel, with their ratings and tags.</p>
+<h2 id="remora.browse"><a class="header" href="#remora.browse">Browse folder</a></h2>
+<p><code>remora.browse</code></p>
+<p>Shows a folder’s files in the Remora panel, with their ratings and tags.</p>
 <ul>
 <li>Menu: File</li>
 </ul>
@@ -813,12 +835,12 @@ command "stub.invert" {}
 </tbody>
 </table>
 </div>
-<h2 id="harbor.refresh"><a class="header" href="#harbor.refresh">Refresh Harbor</a></h2>
-<p><code>harbor.refresh</code></p>
+<h2 id="remora.refresh"><a class="header" href="#remora.refresh">Refresh Remora</a></h2>
+<p><code>remora.refresh</code></p>
 <p>Reads the open folder again.</p>
-<h2 id="harbor.filter"><a class="header" href="#harbor.filter">Filter Harbor</a></h2>
-<p><code>harbor.filter</code></p>
-<p>Sets which files the Harbor panel shows; with no arguments, all of them.</p>
+<h2 id="remora.filter"><a class="header" href="#remora.filter">Filter Remora</a></h2>
+<p><code>remora.filter</code></p>
+<p>Sets which files the Remora panel shows; with no arguments, all of them.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -831,8 +853,8 @@ command "stub.invert" {}
 </tbody>
 </table>
 </div>
-<h2 id="harbor.rate"><a class="header" href="#harbor.rate">Rate file</a></h2>
-<p><code>harbor.rate</code></p>
+<h2 id="remora.rate"><a class="header" href="#remora.rate">Rate file</a></h2>
+<p><code>remora.rate</code></p>
 <p>Writes the rating to the file’s XMP sidecar.</p>
 <div class="table-wrapper">
 <table>
@@ -845,8 +867,8 @@ command "stub.invert" {}
 </tbody>
 </table>
 </div>
-<h2 id="harbor.tag"><a class="header" href="#harbor.tag">Tag file</a></h2>
-<p><code>harbor.tag</code></p>
+<h2 id="remora.tag"><a class="header" href="#remora.tag">Tag file</a></h2>
+<p><code>remora.tag</code></p>
 <p>Adds a tag to the file’s XMP sidecar.</p>
 <div class="table-wrapper">
 <table>
@@ -859,8 +881,8 @@ command "stub.invert" {}
 </tbody>
 </table>
 </div>
-<h2 id="harbor.untag"><a class="header" href="#harbor.untag">Remove tag from file</a></h2>
-<p><code>harbor.untag</code></p>
+<h2 id="remora.untag"><a class="header" href="#remora.untag">Remove tag from file</a></h2>
+<p><code>remora.untag</code></p>
 <p>Removes a tag from the file’s XMP sidecar.</p>
 <div class="table-wrapper">
 <table>
@@ -870,6 +892,61 @@ command "stub.invert" {}
 <tbody>
 <tr><td><code>path</code></td><td>path</td><td>required</td><td>File to change</td></tr>
 <tr><td><code>tag</code></td><td>text</td><td>required</td><td>Tag to remove</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="file.save"><a class="header" href="#file.save">Save</a></h2>
+<p><code>file.save</code></p>
+<p>Writes the active document, with its undo history, to the Hadal document it came from or was last saved to.</p>
+<ul>
+<li>Menu: File</li>
+<li>Shortcut: <kbd>Ctrl+S</kbd> (<kbd>Cmd+S</kbd> on macOS)</li>
+<li>Needs an open document</li>
+</ul>
+<h2 id="file.save_as"><a class="header" href="#file.save_as">Save as</a></h2>
+<p><code>file.save_as</code></p>
+<p>Writes the active document, with its undo history, to a Hadal document and goes on as that one. The file it came from stays as it is.</p>
+<ul>
+<li>Menu: File</li>
+<li>Shortcut: <kbd>Ctrl+Shift+S</kbd> (<kbd>Cmd+Shift+S</kbd> on macOS)</li>
+<li>Needs an open document</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Parameter</th><th>Type</th><th>Default</th><th>What it is</th></tr>
+</thead>
+<tbody>
+<tr><td><code>path</code></td><td>path</td><td>required</td><td>Hadal document to write</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="doc.recover"><a class="header" href="#doc.recover">Recover unsaved edits</a></h2>
+<p><code>doc.recover</code></p>
+<p>Opens the documents that had unsaved edits when Hadal last crashed, with those edits and their undo history.</p>
+<ul>
+<li>Menu: File</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Parameter</th><th>Type</th><th>Default</th><th>What it is</th></tr>
+</thead>
+<tbody>
+<tr><td><code>id</code></td><td>text</td><td><code>""</code></td><td>Which; empty: all</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="doc.discard_recovery"><a class="header" href="#doc.discard_recovery">Discard unsaved edits from a crash</a></h2>
+<p><code>doc.discard_recovery</code></p>
+<p>Deletes the unsaved edits that doc.recover would bring back.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Parameter</th><th>Type</th><th>Default</th><th>What it is</th></tr>
+</thead>
+<tbody>
+<tr><td><code>id</code></td><td>text</td><td><code>""</code></td><td>Which; empty: all</td></tr>
 </tbody>
 </table>
 </div>
@@ -982,7 +1059,7 @@ command "stub.invert" {}
 </tbody>
 </table>
 </div>
-<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/418f5243615edf5562e474bafcbc8cbce97b1f84">418f524</a>.</footer>
+<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/f3d464ac37b0fefeaec08b642712537df55e3128">f3d464a</a>.</footer>
 <div style="break-before: page; page-break-before: always;"></div>
 <p class="notice">Hadal is pre-alpha. Nothing here is ready for real work, and anything can change.</p>
 
@@ -1023,7 +1100,7 @@ command "stub.invert" {}
 <li>Menu: Image</li>
 <li>Needs an open document</li>
 </ul>
-<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/418f5243615edf5562e474bafcbc8cbce97b1f84">418f524</a>.</footer>
+<footer>Made with Hadal 0.2.0, commit <a href="https://github.com/AbyssinianSystems/hadal/commit/f3d464ac37b0fefeaec08b642712537df55e3128">f3d464a</a>.</footer>
 
                     </main>
 
